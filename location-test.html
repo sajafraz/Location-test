@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<title>Location Permission Test</title>
+</head>
+<body>
+<h2>Location Permission Test</h2>
+<p>This test will request your permission to access your location.</p>
+<button onclick="getLocation()">Share my location</button>
+<p id="result"></p>
+
+<script>
+function getLocation() {
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      document.getElementById("result").innerText =
+        "Latitude: " + position.coords.latitude +
+        "\nLongitude: " + position.coords.longitude +
+        "\nAccuracy: " + position.coords.accuracy + " metres";
+    },
+    error => {
+      document.getElementById("result").innerText =
+        "Location unavailable: " + error.message;
+    }
+  );
+}
+</script>
+</body>
+</html>
+
